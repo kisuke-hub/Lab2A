@@ -45,8 +45,7 @@ class NewsFeedCard extends StatelessWidget {
                 // CircleAvatar using an AssetImage or NetworkImage.
                 CircleAvatar(
                   radius: 20.r,
-                  backgroundColor: AppColors.lightGrey,
-                  child: const Icon(Icons.person, color: AppColors.grey),
+                  backgroundImage: AssetImage('assets/images/pfp.jpeg'),
                 ),
                 SizedBox(width: 10.w),
                 Column(

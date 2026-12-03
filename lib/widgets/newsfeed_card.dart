@@ -16,7 +16,12 @@ class NewsFeedCard extends StatelessWidget {
     required this.date,
     required this.text,
     required this.likes,
+    // LAB 2A, ENHANCEMENT 1: comment/share counts and the placeholder
+    // flag now come from each post instead of being hard-coded.
+    required this.comments,
+    required this.shares,
     this.imageAsset,
+    this.showPlaceholder = false,
     required this.onLike,
   });
 
@@ -24,7 +29,10 @@ class NewsFeedCard extends StatelessWidget {
   final String date;
   final String text;
   final int likes;
+  final int comments; // Lab 2A: per-post number of comments.
+  final int shares; // Lab 2A: per-post number of shares.
   final String? imageAsset;
+  final bool showPlaceholder; // Lab 2A: grey box when there is no image.
   final VoidCallback onLike;
 
   @override
@@ -51,15 +59,8 @@ class NewsFeedCard extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomText(
-                      text: authorName,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    CustomText(
-                      text: date,
-                      fontSize: 13,
-                      color: AppColors.grey,
-                    ),
+                    CustomText(text: authorName, fontWeight: FontWeight.bold),
+                    CustomText(text: date, fontSize: 13, color: AppColors.grey),
                   ],
                 ),
                 const Spacer(),
@@ -97,6 +98,23 @@ class NewsFeedCard extends StatelessWidget {
                   },
                 ),
               ),
+            // Lab 2A: no image, but the post asked for a placeholder box.
+            // If both are off, nothing is drawn (no empty space).
+            if (imageAsset == null && showPlaceholder)
+              Container(
+                width: double.infinity,
+                height: 200.h,
+                decoration: BoxDecoration(
+                  color: AppColors.lightGrey,
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+                alignment: Alignment.center,
+                child: const Icon(
+                  Icons.image_outlined,
+                  color: AppColors.grey,
+                  size: 48,
+                ),
+              ),
             SizedBox(height: 10.h),
             // Likes, comments, and shares.
             Row(
@@ -109,8 +127,10 @@ class NewsFeedCard extends StatelessWidget {
                 SizedBox(width: 4.w),
                 CustomText(text: '$likes'),
                 const Spacer(),
-                const CustomText(
-                  text: '42 Comments   5 Shares',
+                // Lab 2A: uses this post's own numbers (was '42 Comments
+                // 5 Shares' for every post).
+                CustomText(
+                  text: '$comments Comments   $shares Shares',
                   fontSize: 13,
                   color: AppColors.grey,
                 ),

@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import '../widgets/newsfeed_card.dart';
 
-// The newsfeed: a list of two posts.
-// TODO: Post 1 is YOUR post. Replace 'Your Name' with your own name
-// and write your own post text.
-// TODO: Post 2 is by a CLASSMATE you pick. Replace "Classmate's Name"
-// with their name and write their post text.
+// The newsfeed: a list of 10 posts.
+// Post 1 is YOUR post, post 2 is your classmate's, and 8 more were added.
 
 class Post {
   Post({
@@ -13,14 +10,22 @@ class Post {
     required this.date,
     required this.text,
     required this.likes,
+    // ENHANCEMENT 1: "number of values" are now set per post.
+    this.comments = 0,
+    this.shares = 0,
     this.imageAsset,
+    // ENHANCEMENT 1: show a grey placeholder box when there is no image?
+    this.showPlaceholder = false,
   });
 
   final String authorName;
-  final String date;
+  final String date; // ENHANCEMENT 1: every post has its own date.
   final String text;
   int likes;
+  final int comments;
+  final int shares;
   final String? imageAsset;
+  final bool showPlaceholder;
 }
 
 class NewsFeedScreen extends StatefulWidget {
@@ -31,23 +36,96 @@ class NewsFeedScreen extends StatefulWidget {
 }
 
 class _NewsFeedScreenState extends State<NewsFeedScreen> {
+  // GENERAL ENHANCEMENT: 10 posts.
   final List<Post> _posts = [
+    // 1: your Lab 1A post (no image, no placeholder).
     Post(
       authorName: 'James Manuel',
       date: 'August 10, 1999',
       text: 'Top 1 yearner student :))',
       likes: 6767,
-      imageAsset: null,
+      comments: 120,
+      shares: 15,
     ),
+    // 2: your classmate's Lab 1A post. Now uses meme3.jpg.
     Post(
-      authorName: "Daniel Estabillo",
+      authorName: 'Daniel Estabillo',
       date: 'January 99, 1834',
       text: 'argh! uhm! ako lang ba yung poging kulot na nakahiga.',
       likes: 13,
-      // TODO: Add an image file named post_image.png to assets/images/,
-      // or change this path to your own image. If the file is missing,
-      // the card shows a grey placeholder instead of crashing.
-      imageAsset: 'assets/images/post_image.jpg',
+      comments: 4,
+      shares: 1,
+      imageAsset: 'assets/images/meme3.jpg',
+    ),
+    // 3: image post (meme.jpg).
+    Post(
+      authorName: 'Dave Contado',
+      date: 'December 1, 2026',
+      text: 'Explaining my feelings to my friends be like...',
+      likes: 482,
+      comments: 37,
+      shares: 12,
+      imageAsset: 'assets/images/meme.jpg',
+    ),
+    // 4: image post (meme2.jpg).
+    Post(
+      authorName: 'Jacho Aberin',
+      date: 'November 30, 2026',
+      text: 'Me after every group chat reply.',
+      likes: 733,
+      comments: 2,
+      shares: 90,
+      imageAsset: 'assets/images/meme2.jpg',
+    ),
+    // 5-10: text only. Post 7 shows the grey placeholder (no image yet).
+    Post(
+      authorName: 'Si Charley Lang',
+      date: 'November 29, 2026',
+      text: 'Finals week survival kit: coffee, playlist, and prayers.',
+      likes: 210,
+      comments: 18,
+      shares: 3,
+    ),
+    Post(
+      authorName: 'Daniel Dump',
+      date: 'November 28, 2026',
+      text: 'Photo dump coming soon. Stay tuned!',
+      likes: 95,
+      comments: 9,
+      shares: 0,
+      showPlaceholder: true, // placeholder box, but no real image.
+    ),
+    Post(
+      authorName: 'Daniel Kulot Lang',
+      date: 'November 27, 2026',
+      text: 'Finally got my Flutter app to run without red screens.',
+      likes: 305,
+      comments: 41,
+      shares: 6,
+    ),
+    Post(
+      authorName: 'Daniel Trippings Lang',
+      date: 'November 25, 2026',
+      text: 'Who else is still awake at 3 AM debugging?',
+      likes: 158,
+      comments: 22,
+      shares: 2,
+    ),
+    Post(
+      authorName: 'Ex Ko',
+      date: 'November 22, 2026',
+      text: 'Reminder to drink water and touch grass.',
+      likes: 421,
+      comments: 15,
+      shares: 28,
+    ),
+    Post(
+      authorName: 'brrtbrrt patapim',
+      date: 'November 20, 2026',
+      text: 'Lab 2A done. Time to sleep for a week.',
+      likes: 77,
+      comments: 5,
+      shares: 1,
     ),
   ];
 
@@ -68,7 +146,10 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
           date: post.date,
           text: post.text,
           likes: post.likes,
+          comments: post.comments, // ENHANCEMENT 1
+          shares: post.shares, // ENHANCEMENT 1
           imageAsset: post.imageAsset,
+          showPlaceholder: post.showPlaceholder, // ENHANCEMENT 1
           onLike: () => _likePost(index),
         );
       },

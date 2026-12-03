@@ -5,8 +5,6 @@ import 'screens/home_screen.dart';
 import 'screens/newsfeed_screen.dart';
 
 // App entry.
-// TODO: In pubspec.yaml, replace 'surname' with your own surname
-// (name: surname_mobprog). The folder name is surname_mobprog.
 
 void main() {
   runApp(const MyApp());
@@ -25,7 +23,9 @@ class MyApp extends StatelessWidget {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           scrollBehavior: const _CleanScrollBehavior(),
-          title: 'Facebook',
+          // ENHANCEMENT 4: app name now comes from AppStrings
+          // (was 'Facebook').
+          title: AppStrings.appName,
           theme: ThemeData(
             primaryColor: AppColors.facebookBlue,
             scaffoldBackgroundColor: AppColors.background,
